@@ -9,7 +9,9 @@
 
 ## 网页部署
 
-在 GitHub Fork 本仓库，进入 Cloudflare 的 **Workers 和 Pages → 创建应用程序 → 来自 Git 仓库 → 使用 GitHub 继续**。选择自己的 minist-public 仓库，点「下一步」。使用仓库根目录的 wrangler.toml，保留默认部署命令，点击「部署」。构建、静态资源和 API 均由同一个 Worker 处理。
+**[打开 GitHub 关联部署教程](DEPLOY.md)** · [Fork 仓库](https://github.com/tanqi625/minist-public/fork) · [进入 Cloudflare](https://dash.cloudflare.com/)
+
+在 GitHub Fork 本仓库，进入 Cloudflare 的 **Workers 和 Pages → 创建应用程序 → 来自 Git 仓库 → 使用 GitHub 继续**。选择自己的 minist-public 仓库，点「下一步」。清空可选的构建命令，保留默认部署命令和根目录，关闭预览构建，点击「部署」。Cloudflare 根据根目录的 [wrangler.toml](wrangler.toml) 自动构建，用一个 Worker 提供静态资源和 API，并创建 KV 与 D1。R2 图片存储可选。
 
 默认仅开放页面和健康检查。使用本地直连时可以关闭云同步。需要中转或同步时，请先对整个正式域名启用 Cloudflare Access，仅允许自己的邮箱，再设置文本变量 ACCESS_READY 为 true。
 

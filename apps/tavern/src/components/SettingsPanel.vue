@@ -554,7 +554,7 @@ async function onRestore(e: Event): Promise<void> {
       </div>
       <p class="tavern-settings__hint">
         <strong>Cloudflare 后端下云端分区取自 Access 登录身份</strong>(一个账号 = 一个分区),这里的 ID 不生效,
-        可在「同步」页看到实际分区;未使用 Access 时，云端分区使用这个 ID，与 LLM 请求方式无关。
+        可在「同步」页查看实际分区。开源版 Worker 需要先启用 Access 才能使用云同步和中转。
         那些模式下<strong>换设备/换浏览器恢复前,先把这里改成原设备的 ID 并保存</strong>,再去「同步 → 从云端恢复」。
         「重新生成」会切到一个全新的空分区(云端旧数据不会被删)。
       </p>
