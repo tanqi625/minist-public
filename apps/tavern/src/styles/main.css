@@ -1,0 +1,151 @@
+/**
+ * minist 酒馆全局样式 — 暗色主题、移动端安全区、响应式基础。
+ *
+ * 设计令牌:
+ *  - 背景层次:#15151f(最深)→ #1a1a26 → #1f1f2e → #26263a(卡片)
+ *  - 主色:#8b5cf6(紫);强调:#c4b5fd
+ *  - 文字:#e4e4e7 / #a1a1aa / #71717a
+ *  - 危险:#dc2626 / #ef4444
+ *
+ * 移动专项:
+ *  - 安全区:env(safe-area-inset-*) + 100vh 用 var(--vh) 修正(微信浏览器地址栏伸缩)
+ *  - font-size >= 16px 防 iOS Safari 聚焦缩放
+ *  - -webkit-tap-highlight-color 透明,防点击灰块
+ *  - touch-action 优化(输入区允许滚动,聊天区禁双指缩放)
+ */
+
+:root {
+  --vh: 1vh;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+
+  /*
+   * 主题令牌。默认 = 暖纸色板(浅色);主题 store 会按激活主题覆盖这些变量。
+   * 暗色原配色已作为内置主题「酒馆暗色」保留,可在设置里切换。
+   */
+  color-scheme: light;
+  --c-page: #f2e7d3;
+  --c-bg-0: #faf4e8;
+  --c-bg-1: #f2e7d3;
+  --c-bg-2: #f8f0e1;
+  --c-surface: #fffdf7;
+  --c-text: #2f2a22;
+  --c-text-soft: #6b604f;
+  --c-text-muted: #8a7d66;
+  --c-text-faint: #9a8c76;
+  --c-primary: #e9a12e;
+  --c-primary-2: #c97a12;
+  --c-primary-rgb: 233, 161, 46;
+  --c-on-primary: #3a2a12;
+  --c-fill-1: rgba(47, 42, 34, 0.045);
+  --c-fill-2: rgba(47, 42, 34, 0.08);
+  --c-line-1: #e8ddc8;
+  --c-line-2: #d8c8ac;
+  --c-line-3: #c9b494;
+  --c-danger: #c15f4a;
+  --c-danger-text: #a8452f;
+  --c-warn: #b45309;
+  --c-warn-soft: rgba(233, 161, 46, 0.16);
+  --c-bubble-user: #fbeccb;
+  --c-bubble-bot: #fffdf7;
+  --c-bubble-user-text: #714d16;
+  --c-bubble-bot-text: #2f2a22;
+  --c-bubble-border: #e8ddc8;
+  --c-bubble-shadow: 0 8px 20px -14px rgba(79, 56, 17, 0.38);
+  --c-blur: 0px;
+  --c-radius: 20px;
+  --c-chat-width: 49%;
+  --c-font: 'Aptos', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui,
+    -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--c-bg-0);
+  color: var(--c-text);
+  font-family: var(--c-font);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  /* 防 iOS 点击灰块 */
+  -webkit-tap-highlight-color: transparent;
+  /* 禁用文本选择(聊天内容除外) */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#app {
+  height: 100%;
+}
+
+/* 允许消息内容选择复制 */
+.tavern-bubble__content {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 输入元素字号 >= 16px 防 iOS 聚焦缩放 */
+input,
+textarea,
+select {
+  font-size: 15px;
+}
+
+/* 原生控件跟随主题强调色 */
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--c-primary);
+}
+
+/* 按钮基础 */
+button {
+  font-family: inherit;
+}
+
+/* 链接颜色 */
+a {
+  color: var(--color-primary-light);
+}
+
+button:focus-visible, summary:focus-visible { outline:2px solid var(--c-primary-2); outline-offset:2px; }
+@media(max-width:768px), (max-height:500px) and (pointer:coarse) {
+  html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body { overscroll-behavior:none; }
+  button, summary { touch-action:manipulation; }
+  button:active:not(:disabled) { filter:brightness(.93); }
+  input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select {
+    font-size:16px !important; min-width:0; max-width:100%; -webkit-user-select:text; user-select:text;
+  }
+  .tavern-panel button:not([role=switch]), .tavern-panel select, .tavern-panel input[type=text],
+  .tavern-panel input[type=search], .tavern-panel input[type=password], .tavern-panel input[type=url] { min-height:42px; }
+  .tavern-panel :is(p, label, summary, button, pre) { overflow-wrap:anywhere; }
+  .tavern-panel :is(.tavern-settings__row,.tavern-presets__row) { flex-wrap:wrap; }
+  .tavern-panel :is(.tavern-settings__row,.tavern-presets__row) > * { max-width:100%; }
+  .tavern-panel summary { padding-block:10px; }
+  .ob-card { max-height:calc(var(--view-height,100dvh) - 36px); overflow-y:auto; }
+  .helper-sheet { height:var(--view-height,100dvh); top:var(--view-top,0px) !important; padding-inline:env(safe-area-inset-left) env(safe-area-inset-right); padding-bottom:env(safe-area-inset-bottom); }
+  .helper-sheet button,.assistant-tools button { min-height:44px; }
+  .helper-sheet header strong { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}

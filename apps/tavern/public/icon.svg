@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- minist 酒馆图标:唯一事实来源。改完跑 npm run icons 重新生成 PNG。 -->
+  <!-- 图形留在中心 80% 安全区内,以适配 maskable 裁切(圆形/方形/squircle)。 -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="74%">
+      <stop offset="0%" stop-color="#3b2f57"/>
+      <stop offset="58%" stop-color="#252538"/>
+      <stop offset="100%" stop-color="#1a1a26"/>
+    </radialGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6e0b0"/>
+      <stop offset="100%" stop-color="#d7a03c"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#c6bfe6" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="212" r="132" fill="#8b5cf6" opacity="0.15"/>
+
+  <g fill="#e8dcff" opacity="0.7">
+    <circle cx="130" cy="130" r="5"/>
+    <circle cx="388" cy="152" r="4"/>
+    <circle cx="348" cy="94" r="3"/>
+    <circle cx="164" cy="214" r="3"/>
+  </g>
+
+  <path d="M172 196 H340 L256 292 Z" fill="url(#liquid)"/>
+  <path d="M184 206 H328" stroke="#fff8e6" stroke-opacity="0.5" stroke-width="7" stroke-linecap="round"/>
+  <path d="M148 176 H364 L256 300 Z" fill="none" stroke="url(#glass)" stroke-width="12" stroke-linejoin="round"/>
+  <!-- 竖线/横线的包围盒是零面积,objectBoundingBox 渐变会整条不画,所以杯柄底座用实色 -->
+  <path d="M256 300 V384" stroke="#d9d3ec" stroke-opacity="0.9" stroke-width="14" stroke-linecap="round"/>
+  <path d="M194 392 H318" stroke="#d9d3ec" stroke-opacity="0.9" stroke-width="16" stroke-linecap="round"/>
+</svg>

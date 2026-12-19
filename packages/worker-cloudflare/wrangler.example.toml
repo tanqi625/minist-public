@@ -1,0 +1,28 @@
+name = "minist-personal"
+main = "src/index.ts"
+compatibility_date = "2024-09-01"
+
+workers_dev = true
+preview_urls = false
+
+[vars]
+ACCESS_READY = "false"
+
+[assets]
+directory = "../../apps/tavern/dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "single-page-application"
+
+[[kv_namespaces]]
+binding = "SillyKV"
+id = "YOUR_KV_ID"
+
+[[d1_databases]]
+binding = "SillyDB"
+database_name = "minist-db"
+database_id = "YOUR_D1_ID"
+
+[[r2_buckets]]
+binding = "SillyR2"
+bucket_name = "minist-images"

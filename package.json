@@ -1,0 +1,37 @@
+{
+  "name": "minist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MiniTavern · Cloudflare Workers 个人酒馆",
+  "license": "AGPL-3.0-only",
+  "author": "minist contributors",
+  "keywords": [
+    "sillytavern",
+    "agnai",
+    "character-card",
+    "cloudflare-workers",
+    "serverless",
+    "llm-chat",
+    "roleplay",
+    "pwa"
+  ],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "dev:tavern": "npm run dev --workspace @minist/tavern",
+    "dev:worker": "npm run dev --workspace @minist/worker-cloudflare",
+    "deploy": "npm run build && npm run deploy -w @minist/worker-cloudflare"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "npm@10.8.2",
+  "devDependencies": {
+    "@types/node": "^20.19.43"
+  }
+}
