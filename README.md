@@ -9,7 +9,9 @@
 
 ## 网页部署（推荐）
 
-下载 [minist-pages.zip](release/minist-pages.zip)，在 Cloudflare 控制台选择 **Workers & Pages → 创建应用 → Pages → 拖放文件**，上传后点「保存并部署」。使用本地直连无需安装开发工具。完整步骤、登录保护和云同步设置见 **[手动点击部署教程](DEPLOY-PAGES.md)**。
+[中文配音视频 · 1 分 43 秒](release/minist-pages-tutorial.mp4) · [手动点击部署教程](DEPLOY-PAGES.md) · [下载 minist-pages.zip](release/minist-pages.zip)
+
+在 Cloudflare 的 **Workers 和 Pages** 点 **创建应用程序**。若选「上传您的静态文件」后进入 Worker 上传页，点「返回」→「继续前往 Pages」。在「拖放文件」下点「开始使用」，创建项目，上传原样 ZIP，点「部署站点」。本地直连无需安装开发工具。
 
 ## 开发者备选方案 · Workers 命令行部署
 

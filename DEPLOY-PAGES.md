@@ -1,13 +1,15 @@
 # minist · Cloudflare 网页部署
 
+[观看中文配音教程（1 分 43 秒）](release/minist-pages-tutorial.mp4) · [下载网页部署包](release/minist-pages.zip)
+
 只需要浏览器、Cloudflare 账号和 [minist-pages.zip](release/minist-pages.zip)。在 GitHub 上打开这个文件后，点右上角的下载按钮。若拿到的是整个源码包，先解压外层，进入 release 文件夹。**上传时保留 minist-pages.zip 的压缩格式。**
 
 ## 第一步　拖入上传包
 
 1. 登录 [Cloudflare 控制台](https://dash.cloudflare.com/)，进入 **Workers & Pages**，点 **Create application（创建应用）**。
-2. 找到 **Pages**，点 **Get started（开始使用）** → **Drag and drop your files（拖放文件）**。如果当前显示 Worker 创建选项，先找页面上的 Pages 入口。
-3. 输入一个可用的英文项目名，例如 minist-rose-27。按页面提示创建项目，把 **minist-pages.zip** 拖到上传框。
-4. 确认文件列表根层有 **index.html** 和 **_worker.js**，点 **Save and Deploy（保存并部署）**。
+2. 如果出现「创建应用程序」下拉菜单，选 **上传您的静态文件**。若进入 Worker 的「上传并部署」，先点 **返回**，在「创建新项目」底部点 **继续前往 Pages**。在「拖放文件」这一栏点 **开始使用**。如果已看到 Pages 的拖放选项，可直接选择。
+3. 输入一个可用的英文项目名，例如 minist-rose-27。点 **创建项目**，把 **minist-pages.zip** 拖到上传框。
+4. 确认文件列表根层有 **index.html** 和 **_worker.js**，向下滚动，点 **部署站点**（部分界面显示 Save and Deploy）。
 5. 部署成功后打开正式网址，例如 https://minist-rose-27.pages.dev 。在地址末尾加上 /api/health 打开，能看到带有 ok 的 JSON 就表示后端已加载。请保存不带版本前缀的正式网址。
 
 ## 第二步　开始聊天
