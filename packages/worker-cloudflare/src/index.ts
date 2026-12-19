@@ -89,6 +89,7 @@ async function route(request: Request, env: Env): Promise<Response> {
     path.startsWith(ROUTES.r2 + '/') &&
     (method === 'GET' || method === 'PUT' || method === 'DELETE' || method === 'HEAD')
   ) {
+    if (!env.SillyR2) return jsonCors(err('R2 is not configured', 'R2_DISABLED'), 503);
     return handleR2(request, env);
   }
 

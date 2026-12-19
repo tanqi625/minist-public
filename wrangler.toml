@@ -1,0 +1,26 @@
+name = "minist-public"
+main = "packages/worker-cloudflare/src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+keep_vars = true
+
+[build]
+command = "npm run build -w @minist/tavern"
+
+[assets]
+directory = "./apps/tavern/dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "single-page-application"
+
+# Cloudflare provisions these on the first deployment.
+[[kv_namespaces]]
+binding = "SillyKV"
+
+[[d1_databases]]
+binding = "SillyDB"
+
+# Optional, only after enabling R2:
+# [[r2_buckets]]
+# binding = "SillyR2"
